@@ -90,12 +90,12 @@ Points to note:
   $n$-point set. `maxDistinctDistanceSubset P` is an `sSup` of a set of naturals that contains
   0 and is bounded by `P.card`.
 - `PairwiseDistinctDistances` compares pairs of distinct points: if $x \ne y$, $z \ne w$ and
-  $|x - y| = |z - w|$, then $\{x, y\} = \{z, w\}$.
+  $|x - y| = |z - w|$, then $\lbrace x, y\rbrace  = \lbrace z, w\rbrace$.
 - `=O[atTop]` (Mathlib's `Asymptotics.IsBigO`) ignores small $n$, and
   `(1 : ℝ) / (d : ℝ)` is a real exponent (`Real.rpow`). The cases $d = 0, 1$ are excluded, as
   upstream.
 
-The proof gives an explicit constant: $F_d(n) \le 6d\,n^{1/d}$ for all $n \ge 1$. No attempt
+The proof gives an explicit constant: $F_d(n) \le 6d\thinspace n^{1/d}$ for all $n \ge 1$. No attempt
 was made to optimise it.
 
 ## The mathematics
@@ -105,7 +105,7 @@ The bound comes from the integer grid, as noted on
 docstring for the theorem. The proof (`Erdos1208DistinctDistances/Proof.lean`) runs as follows.
 
 1. Let $m = \lceil n^{1/d} \rceil$, so that $m^d \ge n$ and, for $n \ge 1$,
-   $m \le 2n^{1/d}$. Take any $n$ points $P$ of the grid $\{0, \dots, m-1\}^d$ (`pt`,
+   $m \le 2n^{1/d}$. Take any $n$ points $P$ of the grid $\lbrace 0, \dots, m-1\rbrace^d$ (`pt`,
    `pt_injective`).
 2. The squared distance between two grid points is a sum of $d$ squares of integers of absolute
    value less than $m$, so it is a natural number at most $dm^2$ (`pt_dist`).
@@ -113,7 +113,7 @@ docstring for the theorem. The proof (`Erdos1208DistinctDistances/Proof.lean`) r
    $S$, the map $(x, y) \mapsto |x - y|^2$ is at most 2-to-1, since only $(x, y)$ and $(y, x)$
    can share a value, and it takes at most $dm^2 + 1$ values. So
    $|S|(|S| - 1) \le 2(dm^2 + 1)$ (`card_bound`).
-4. Hence $|S| \le 3dm$, so $F_d(n) \le$ `maxDistinctDistanceSubset P` $\le 3dm \le 6d\,n^{1/d}$
+4. Hence $|S| \le 3dm$, so $F_d(n) \le$ `maxDistinctDistanceSubset P` $\le 3dm \le 6d\thinspace n^{1/d}$
    (`F_le` and `proof`).
 
 ## Related work
