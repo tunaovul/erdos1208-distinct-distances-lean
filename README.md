@@ -9,12 +9,10 @@ complete Lean 4 / Mathlib proof that, for every fixed $d \ge 2$,
 $$F_d(n) = O(n^{1/d}).$$
 
 The statement is formal-conjectures' `Erdos1208.erdos_1208.upper_bound`, copied verbatim
-together with its definitions. As far as we know, this is the first Lean proof of that
-formal-conjectures statement: a search on 2026-12-18 (formal-conjectures `main` and its open
-pull requests, the Palomar registry, plby/lean-proofs, Left to Solve, and GitHub code and
-repository search) found none, and
-[rjwalters/lean-genius](https://github.com/rjwalters/lean-genius) states the planar case of the
-bound as an axiom.
+together with its definitions. This is not the first Lean proof of that statement. An earlier one, together with the sharper
+planar bound `upper_bound_plane`, is in [ChironTheCentaur/formal-conjectures-proofs](https://github.com/ChironTheCentaur/formal-conjectures-proofs/commit/0c2fc23ceae63de99f167479f068189a5230a8f4)
+(commit of 14 December 2026, registered on Palomar as [PALOMAR-2026-12-18-000057](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057&version=1)). I missed it in my search of
+18 December 2026, and the proof here was written independently.
 
 The mathematics is classical: the integer grid is the example (see
 [The mathematics](#the-mathematics)). No new mathematics is claimed.
